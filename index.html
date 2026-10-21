@@ -80,17 +80,18 @@
 
 <h1>TurnCraft: Ajja's Workshop: privacy notice</h1>
 <p class="kicker">Made by Poncho Interactive. This page says what the game does with information on your phone. Short sentences, no legal words, no small print.</p>
-<p class="meta">App: TurnCraft. Android package: <code>com.piccassostudios.turncraft.unity</code>. Version this page describes: 0.1.0. Effective date: 19 October 2026. This page in Kannada: <a href="#kn">ಕನ್ನಡ</a>.</p>
+<p class="meta">App: TurnCraft. Android package: <code>com.piccassostudios.turncraft</code>. Version this page describes: 0.1.31. Effective date: 21 October 2026. This page in Kannada: <a href="#kn">ಕನ್ನಡ</a>.</p>
 
 <div class="box">
 <h2>The short version</h2>
 <ul>
   <li>The game plays with no internet. You do not need an account, and there is no server that holds your progress.</li>
-  <li>The game can send a small set of gameplay counts to one analytics service, PostHog. That is the only thing that leaves your phone on its own.</li>
+  <li>The game can send gameplay counts to one analytics service, PostHog: which orders you took, how long you played, how slow it ran on your device, and the numbers of your shop. It is a count of what happened, never a recording of the screen or your keystrokes.</li>
+  <li>When the game falls over, it can send a crash report to a second service, Sentry, so we know which build broke. If you shake the tablet, the game can also send a note you typed, with a picture of the view you were looking at. Both go to Sentry, and only while playtest data is on.</li>
   <li>On the first launch the game asks for a name. It is optional. Tap <strong>No thanks, Akki</strong> and no name of yours is ever sent.</li>
-  <li>Playtest data is on by default. Turn it off in the Menu sheet, on the button that reads <strong>Playtest Data: On</strong>. Nothing else in the game changes.</li>
-  <li>The game asks Android for two permissions only: internet, and the right to buzz the vibration motor.</li>
-  <li>The pictures the game takes of its own workshop are saved on your phone and never uploaded.</li>
+  <li>Playtest data is on by default. Turn it off in the Menu sheet, on the button that reads <strong>Playtest Data: On</strong>. That one switch stops all three: the gameplay counts, the crash reports, and the shake-to-send note. Nothing else in the game changes.</li>
+  <li>The game asks Android for three permissions only: internet, the right to buzz the vibration motor, and Google Play's own billing permission.</li>
+  <li>The pictures the game takes of its own workshop are saved on your phone. They are never uploaded. The one exception is the picture you choose to attach to a bug note, and you can switch that off in the dialog before you send it.</li>
 </ul>
 </div>
 
@@ -105,7 +106,7 @@
 <ul>
   <li>If you type something, we store the characters you typed, up to 32 of them. Only letters, numbers, spaces and the marks <code>-</code> <code>.</code> <code>_</code> are allowed in that box.</li>
   <li>If you tap <strong>No thanks, Akki</strong>, or leave the box empty, we store the single word <code>anonymous</code> instead. Your name is never written down.</li>
-  <li>Until that card is answered, nothing leaves the phone at all. Rows pile up locally and no send happens.</li>
+  <li>Until that card is answered, no gameplay row leaves the phone at all. Rows pile up locally and no send happens. The crash service is the one exception: it starts as soon as the game opens with playtest data on, so if the game falls over while you are looking at that card, the trace can go before you have typed anything. It carries the install number and no name.</li>
 </ul>
 
 <h3>What travels with every row we send</h3>
@@ -115,8 +116,10 @@
   <li><code>device_model</code>: the model name your phone reports, for example <code>SM-T970</code>.</li>
   <li><code>gpu</code>: the graphics chip name, for example <code>Adreno (TM) 650</code>.</li>
   <li><code>device_class</code>: <code>phone</code>, <code>tablet</code> or <code>desktop</code>, worked out from your screen size in inches.</li>
-  <li><code>platform</code>, <code>app_version</code>, <code>engine</code>, <code>$lib</code>: which system the game is running on, which version, and two fixed labels that read <code>unity</code> and <code>turncraft-unity</code>.</li>
+  <li><code>platform</code>, <code>app_version</code>, <code>engine</code>, <code>build_kind</code>, <code>$lib</code>: which system the game is running on, which version, whether this is the store build or a bench build, and two fixed labels that read <code>unity</code> and <code>turncraft-unity</code>.</li>
   <li><code>tester_code</code>: the name from that first card, or the word <code>anonymous</code>.</li>
+  <li>A dozen numbers about your workshop ride on every row, refreshed about once a second: the day, the week, the chapter, the cash in the tin, your Rokka, reputation, followers, the debt and how many days are left to pay it, how much stock you hold, how many orders you accepted and delivered, how many pieces you ruined, which panel is open, and how long you have been at the lathe. They are the game's own counters. They are not your bank balance, and nothing in them points at you.</li>
+  <li>The crash service gets the same two strings, so a broken build can be matched to a run: the install number as the report's user id, and your name (or <code>anonymous</code>) as its user name. It does not get the gameplay counts, and PostHog does not get your bug notes.</li>
 </ul>
 
 <h3>What the game writes down about your play</h3>
@@ -132,12 +135,28 @@
   <li>A coaching hint appeared, and which kind it was.</li>
   <li>You spent in game cash, and the amount.</li>
   <li>You tapped the Early Bird Pass button, or bought or restored it. The row carries only the product code (<code>family_pass</code>) and, if the purchase failed, a short reason. It never carries a card number, an order number or a price.</li>
+  <li>You changed a setting: which one, and what it is now.</li>
+  <li>A visit to the lathe ended. That row is the fullest one: how long it ran, how much wood came off, whether the cut tore out, caught, chattered or snapped, the speed range, and how far the finished piece sat from the size the order asked for.</li>
+  <li>The game went slowly. Frames per second, the frame budget and its percentiles, the panel rate you picked, the image quality the game chose, the shadow setting, how much heat headroom the phone had left, whether battery saver was on, and the screen size.</li>
+  <li>What your phone's vibrator can do: whether it has a motor at all, which buzz shapes Android offers it, whether it can be told how hard to buzz, and which route the game picked for the haptic.</li>
+  <li>Whether a box of text fitted your screen: the box's name, the size it was given, whether it overflowed, was clipped or sat off screen, and your screen's pixels and density. This is how a layout bug on a tablet you do not own reaches me.</li>
+  <li>Money inside the story. You bought wood or a tool, and the row says which, its in game price, and what was left in the tin. You paid the bank, and it says the amount and the cash and debt afterwards. A loan came due and went unpaid: the day, the debt, how many days late, how many times you extended it. Or the shop reached a dead end where nothing in the depot was affordable. These are the game's own rupees, not your money, and no payment processor sees them.</li>
+  <li>You replayed a chapter order, and the stars it earned.</li>
+  <li>The first-run steps: which step you reached and on which day. Ajja's teaching cards: which one appeared, and whether you closed it, did the thing it asked, or went back.</li>
+  <li>You took a picture in the workshop, or saved one of them. The row says the day and the screen, or the picture's own label. The picture itself is never sent.</li>
+</ul>
+
+<h3>When something breaks</h3>
+<ul>
+  <li><strong>A crash.</strong> If the game falls over, our crash service gets the error itself: the list of code that was running, which screen you were on, the last few screens you walked through, the device model, the Android version, the memory, and which build this was. It does not get a recording of your screen. It does not get a list of your other apps. It does not read your save file.</li>
+  <li><strong>A note you send.</strong> Shake the tablet, or tap <strong>Report a Bug</strong> in the Menu, and a card opens with one box to write in. What you type goes as you wrote it, and a picture of the view you are standing in rides with it unless you switch that off in the same card. The picture is a render of the game's own workshop, made at that moment. The game never opens your camera and never reads your photo library.</li>
+  <li><strong>Both stop with the same switch.</strong> <strong>Playtest Data: Off</strong> closes the crash service, hides <strong>Report a Bug</strong>, and a shake then brings up one line telling you nothing can be sent until you turn it back on.</li>
 </ul>
 
 <h3>What stays on your phone and is never sent</h3>
 <ul>
-  <li><strong>Your save.</strong> The day, the cash in the tin, the orders, every piece you turned, the workshop decoration you picked. It sits in the game's own folder on your phone. It is the only copy. There is no cloud backup.</li>
-  <li><strong>Pictures.</strong> The game photographs its own workshop, as JPEG files, for the in game gallery and the TurnGram feed. TurnGram is part of the story, not a real social network. The game cannot post those pictures anywhere: the code that writes them can only write to and read from your phone.</li>
+  <li><strong>Your save.</strong> The day, the cash in the tin, the orders, every piece you turned, the workshop decoration you picked. It sits in the game's own folder on your phone. It is the only copy. There is no cloud backup, and the file itself is never read by either service. Some of the numbers inside it (the day, the cash, the debt) also ride on the analytics rows described above, as counters, not as your save.</li>
+  <li><strong>Pictures.</strong> The game photographs its own workshop, as JPEG files, for the in game gallery and the TurnGram feed. TurnGram is part of the story, not a real social network. Those pictures are not uploaded anywhere: the code that writes them can only write to and read from your phone, and the Save to gallery button copies one into your own Pictures folder rather than sending it off. The only picture that can leave the phone is the one you attach to a bug note, and you can switch it off in that dialog.</li>
   <li><strong>Your settings.</strong> Sound on or off, haptic strength, finger offset, pen pressure curve, the frame rate you picked, whether playtest data is on, and the name from the first card.</li>
 </ul>
 
@@ -148,7 +167,7 @@
   <li class="no">No location, precise or coarse. The game never asks for a location permission.</li>
   <li class="no">No contacts. No camera. No microphone. No access to your photo library or your files. The Android permissions on this build are internet, vibrate and Google Play's billing permission, and nothing else.</li>
   <li class="no">No advertising id, no app tracking code, no social network sign in, no ad network. There is no advertising code in this build.</li>
-  <li class="no">No crash reports, no error logs, no screen recording, no keystrokes, no list of your other apps, no call log, no messages.</li>
+  <li class="no">No screen recording, no keystrokes, no list of your other apps, no call log, no messages. The crash reports in the section above are the only thing the game sends about the game itself falling over, and they carry code traces, not a picture of your screen.</li>
   <li class="no">No card or bank details reach the game. The one thing it sells, the Early Bird Pass, is paid inside Google Play's own payment sheet. The card is typed into Play, not into the game, and the game learns only whether the purchase succeeded.</li>
 </ul>
 <p>One line stated exactly, because it matters: when Google asks whether this app collects data, the honest answer is <span class="yes">yes</span>. It collects the rows listed above. It is not an anonymous app, because it keeps a stable install number and your device model, and it may keep a name you typed. We do not claim that it is anonymous.</p>
@@ -159,15 +178,18 @@
   <li>Which orders cause rewinds and scrapped pieces, so the teaching steps and the size tolerances can be changed.</li>
   <li>Which woods, which devices and which frame rates go slow, because the game picks its image quality from the device.</li>
   <li>How long people play, and which screen they stop on.</li>
+  <li>Which build falls over, on which device, and what the player was doing a moment before it did. That is what the crash reports and the shake notes are for, and nothing else.</li>
 </ul>
 <p>Not for advertising. We do not sell this data, we do not hand it to advertisers or data brokers, and we do not join it to information about you from anywhere else. The game needs none of it to be playable: switch playtest data off and every single thing in the workshop still works.</p>
 
 <h2 id="shared">Who it is shared with</h2>
 <ul>
-  <li><strong>PostHog</strong>, an analytics service. The rows go over HTTPS to <code>us.i.posthog.com</code>. That is the only analytics destination, and the only analytics address, the game talks to by itself. Google Play is the one other service it contacts, and only to show a price or complete a purchase.</li>
+  <li><strong>PostHog</strong>, an analytics service. The gameplay rows go over HTTPS to <code>us.i.posthog.com</code>. That is the only place the game's counts go.</li>
+  <li><strong>Sentry</strong>, a crash reporting service. The crash rows and any bug note you send go over HTTPS to <code>o4512292021469184.ingest.us.sentry.io</code>, into one project of ours. It gets the traces and your note; it does not get the gameplay counts.</li>
+  <li>Those are the two companies the game talks to by itself. Google Play is the one other service it contacts, and only to show a price or complete a purchase.</li>
   <li>No ad networks. No analytics buyers. No data brokers. No other company gets these rows from us.</li>
   <li>If your phone has no signal, the rows wait in your game folder until they can be sent.</li>
-  <li>If you turn playtest data off, no further rows go anywhere.</li>
+  <li>If you turn playtest data off, no further rows go anywhere, and no crash or note can be sent either.</li>
 </ul>
 
 <h2 id="price">If you buy the Early Bird Pass</h2>
@@ -179,13 +201,14 @@
   <li>Your save, your settings and your pictures stay there until you erase them or uninstall the game. The title screen has a button that needs a second tap and reads <strong>Tap Again to Erase Your Save</strong>, and that removes the save and the older copies of it the game keeps. Uninstalling removes the whole folder, the pictures with it.</li>
   <li>Pictures the game took are cleaned up on their own once nothing in your save refers to them any more.</li>
   <li>Rows that have not been sent yet wait in a small text file called <code>analytics_queue.jsonl</code> in the game's folder, so they survive the app being killed. The game tries to send them every 30 seconds, and once more when you leave the app.</li>
-  <li>If you switch playtest data <strong>Off</strong>, that queue file is deleted on the spot, and anything still waiting in it goes with it.</li>
+  <li>The crash service keeps its own small holding folder on your phone for the same reason, and the game hands it a send when Android pushes it to the background or shuts it down.</li>
+  <li>If you switch playtest data <strong>Off</strong>, that queue file is deleted on the spot, and anything still waiting in it goes with it. The crash service is closed as well, so nothing further is captured. What either service already received stays there until you ask us, below.</li>
 </ul>
-<h3>After a row has reached PostHog</h3>
+<h3>After a row has reached PostHog or Sentry</h3>
 <ul>
   <li>The app puts no clock on it. There is no delete button in the game, and no expiry written into the code.</li>
-  <li>So rows stay in our analytics project until we delete them, or until the retention setting on that project removes them.</li>
-  <li>If you ask us, we delete everything carrying your install number. That is the promise on this page, and the address is below.</li>
+  <li>So rows stay in our two projects until we delete them, or until the retention setting on each project removes them. The crash project also keeps any picture attached to a note for as long as it keeps the note.</li>
+  <li>If you ask us, we delete everything carrying your install number, in both places. That is the promise on this page, and the address is below.</li>
 </ul>
 
 <h2 id="children">A note for children</h2>
@@ -206,6 +229,7 @@
 <h3>What we can do with that</h3>
 <ul>
   <li>Delete the person record and every row carrying that install number in PostHog.</li>
+  <li>Delete every crash report and every bug note carrying the same number in Sentry, the attached picture included.</li>
   <li>Tell you which rows we hold for it, and send you a copy as text.</li>
 </ul>
 <h3>What the game cannot do</h3>
@@ -219,7 +243,7 @@
 <p>When the game starts collecting something new, this page gets the new sentence and a new date first. The date at the top is the date of the version you are reading.</p>
 
 <h2 id="date">Effective date</h2>
-<p>This version of the notice is effective from 19 October 2026. It describes TurnCraft, Android package <code>com.piccassostudios.turncraft.unity</code>, version 0.1.0.</p>
+<p>This version of the notice is effective from 21 October 2026. It describes TurnCraft, Android package <code>com.piccassostudios.turncraft</code>, version 0.1.31.</p>
 <p class="langnote">Questions about anything on this page: use the same email address.</p>
 
 <hr>
@@ -228,17 +252,18 @@
 <h1 id="kn">ಕನ್ನಡ: TurnCraft: Ajja's Workshop ಗೌಪ್ಯತೆ ನೀತಿ</h1>
 <p class="langnote">ಈ ಕೆಳಗಿನ ಭಾಗ ಮೇಲಿನ ಇಂಗ್ಲಿಷ್ ಪುಟದ ಅನುವಾದ. ಎಲ್ಲಿನಾದರೂ ಅರ್ಥ ಬದಲಾದರೆ ಮೇಲಿನ ಇಂಗ್ಲಿಷ್ ಭಾಗವೇ ನಿಜ.</p>
 <p class="kicker">ಇದನ್ನು ಮಾಡಿದ್ದು Poncho Interactive. ನಿಮ್ಮ ಫೋನಿನ ಮಾಹಿತಿಯನ್ನು ಈ ಆಟ ಏನು ಮಾಡುತ್ತದೆ ಎಂದು ಇಲ್ಲಿ ಹೇಳಿದ್ದೇವೆ. ಸಣ್ಣ ವಾಕ್ಯಗಳು. ಕಾನೂನಿನ ಕಠಿಣ ಪದಗಳಿಲ್ಲ.</p>
-<p class="meta">ಆಟ: TurnCraft. Android ಪ್ಯಾಕೇಜ್: <code>com.piccassostudios.turncraft.unity</code>. ಈ ಪುಟ ವಿವರಿಸುವ ಆವೃತ್ತಿ: 0.1.0. ಜಾರಿಯ ದಿನಾಂಕ: 19 ಅಕ್ಟೋಬರ್ 2026.</p>
+<p class="meta">ಆಟ: TurnCraft. Android ಪ್ಯಾಕೇಜ್: <code>com.piccassostudios.turncraft</code>. ಈ ಪುಟ ವಿವರಿಸುವ ಆವೃತ್ತಿ: 0.1.31. ಜಾರಿಯ ದಿನಾಂಕ: 21 ಅಕ್ಟೋಬರ್ 2026.</p>
 
 <div class="box">
 <h2>ಸಂಕ್ಷಿಪ್ತವಾಗಿ</h2>
 <ul>
   <li>ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದಿದ್ದರೂ ಆಟ ಸರಿಯಾಗಿ ನಡೆಯುತ್ತದೆ. ಅಕೌಂಟ್ ಬೇಡ. ನಿಮ್ಮ ಪ್ರಗತಿ ಇಡುವ ಯಾವ ಸರ್ವರ್ ಇಲ್ಲ.</li>
-  <li>ಆಟದ ಬಗ್ಗೆ ಸಣ್ಣ ಸಂಖ್ಯೆಗಳನ್ನು ಒಂದೇ ಸೇವೆಗೆ ಕಳಿಸಬಹುದು (analytics, PostHog). ಫೋನಿನಿಂದ ತಾನಾಗಿ ಹೊರಗೆ ಹೋಗುವುದು ಅಷ್ಟೇ.</li>
+  <li>ಆಟದ ಬಗ್ಗೆ ಸಂಖ್ಯೆ ಗಳನ್ನು ಒಂದೇ ಸೇವೆಗೆ ಕಳಿಸಬಹುದು (analytics, PostHog): ಯಾವ ಆರ್ಡರ್ ತೆಗೆದುಕೊಂಡಿರಿ, ಎಷ್ಟು ಹೊತ್ತು ಆಡಿದೆರಿ, ನಿಮ್ಮ ಫೋನಿನಲ್ಲಿ ಎಷ್ಟು ನಿಧಾನ ಆಯಿತು, ಅಂಗಡಿಯ ಎಣಿಕೆ ಗಳು. ಇದು ಪರದೆಯ ರೆಕಾರ್ಡಿಂಗ್ ಅಲ್ಲ, ನೀವು ಒತ್ತುವ ಕೀಲಿಗಳ ಪಟ್ಟಿ ಅಲ್ಲ.</li>
+  <li>ಆಟ ಕೆಟ್ಟು ಬಿದ್ದಾಗ ಒಂದು ಕ್ರ್ಯಾಷ್ ರಿಪೋರ್ಟ್ ಎರಡನೇ ಸೇವೆಗೆ (Sentry) ಹೋಗುತ್ತದೆ, ಯಾವ ಬಿಲ್ಡ್ ಒಡೆದಿದೆ ಎಂದು ಗೊತ್ತಾಗಲು. ನೀವು ಟ್ಯಾಬ್ಲೆಟ್ ಅನ್ನು ಅಲುಗಾಡಿಸಿದರೆ, ನೀವು ಬರೆದ ಒಂದು ನೋಟ್ ಮತ್ತು ನೀವು ನೋಡುತ್ತಿರುವ ಪರದೆಯ ಚಿತ್ರವೂ ಹೋಗಬಹುದು. ಎರಡೂ Sentry ಗೆ ಹೋಗುತ್ತವೆ, ಪ್ಲೇಟೆಸ್ಟ್ ಡೇಟಾ ಆನ್ ಇದ್ದಾಗ ಮಾತ್ರ.</li>
   <li>ಮೊದಲ ಬಾರಿ ಆಟ ತೆರೆದಾಗ ಒಂದು ಹೆಸರು ಕೇಳುತ್ತದೆ. ಬೇಡ ಅಂದರೆ ಬಿಡಬಹುದು. <strong>No thanks, Akki</strong> ಒತ್ತಿದರೆ ನಿಮ್ಮ ಹೆಸರು ಎಂದೂ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ.</li>
-  <li>ಪ್ಲೇಟೆಸ್ಟ್ ಡೇಟಾ ಮೊದಲಿಂದಲೇ ಆನ್ ಇರುತ್ತದೆ. Menu ಒಳಗೆ <strong>Playtest Data: On</strong> ಬಟನ್ ಒತ್ತಿ ಆಫ್ ಮಾಡಿ. ಆಟದ ಬೇರೆ ಏನೂ ಕೆಟ್ಟದಾಗುವುದಿಲ್ಲ.</li>
+  <li>ಪ್ಲೇಟೆಸ್ಟ್ ಡೇಟಾ ಮೊದಲಿಂದಲೇ ಆನ್ ಇರುತ್ತದೆ. Menu ಒಳಗೆ <strong>Playtest Data: On</strong> ಬಟನ್ ಒತ್ತಿ ಆಫ್ ಮಾಡಿ. ಆ ಒಂದೇ ಸ್ವಿಚ್ ಮೂರನ್ನೂ ನಿಲ್ಲಿಸುತ್ತದೆ: ಸಂಖ್ಯೆಗಳು, ಕ್ರ್ಯಾಷ್ ರಿಪೋರ್ಟ್ ಗಳು, ಅಲುಗಾಡಿಸಿ ಕಳಿಸುವ ನೋಟ್. ಆಟದ ಬೇರೆ ಏನೂ ಕೆಟ್ಟದಾಗುವುದಿಲ್ಲ.</li>
   <li>ಆಟ Android ನಿಂದ ಮೂರು ಅನುಮತಿ ಕೇಳುತ್ತದೆ: ಇಂಟರ್ನೆಟ್, ಫೋನ್ ವೈಬ್ರೇಟ್, ಮತ್ತು Google Play ನ ಖರೀದಿಗೆ ಬೇಕಾದ billing ಅನುಮತಿ.</li>
-  <li>ಆಟ ತನ್ನ ಅಂಗಡಿಯ ಚಿತ್ರ ತೆಗೆದು ಫೋನಿನಲ್ಲಿ ಇಡುತ್ತದೆ. ಅದು ಎಲ್ಲಿಗೂ ಅಪ್ ಲೋಡ್ ಆಗುವುದಿಲ್ಲ.</li>
+  <li>ಆಟ ತನ್ನ ಅಂಗಡಿಯ ಚಿತ್ರ ತೆಗೆದು ಫೋನಿನಲ್ಲಿ ಇಡುತ್ತದೆ. ಅದು ಎಲ್ಲಿಗೂ ಅಪ್ ಲೋಡ್ ಆಗುವುದಿಲ್ಲ. ಒಂದೇ ಅಪವಾದ: ನೀವು ಬಗ್ ನೋಟ್ ಗೆ ಅಟ್ಟುವ ಚಿತ್ರ, ಮತ್ತು ಆ ಪರದೆಯಲ್ಲಿಯೇ ಅದನ್ನು ಆಫ್ ಮಾಡಬಹುದು.</li>
 </ul>
 </div>
 
@@ -253,7 +278,7 @@
 <ul>
   <li>ನೀವು ಏನಾದರೂ ಬರೆದರೆ, ಅದನ್ನು 32 ಅಕ್ಷರದವರೆಗೆ ಉಳಿಸುತ್ತೇವೆ. ಆ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ಅಕ್ಷರ, ಸಂಖ್ಯೆ, ಬಿಡುವಿನ ಜಾಗ, ಮತ್ತು <code>-</code> <code>.</code> <code>_</code> ಚಿಹ್ನೆ ಮಾತ್ರ ಬರಬಹುದು.</li>
   <li><strong>No thanks, Akki</strong> ಒತ್ತಿದರೆ, ಅಥವಾ ಪೆಟ್ಟಿಗೆ ಖಾಲಿ ಬಿಟ್ಟರೆ, <code>anonymous</code> ಎಂಬ ಒಂದೇ ಪದ ಇಡುತ್ತೇವೆ. ನಿಮ್ಮ ಹೆಸರು ಎಂದೂ ಬರೆಯುವುದಿಲ್ಲ.</li>
-  <li>ಆ ಕಾರ್ಡ್ ಗೆ ಉತ್ತರ ಕೊಡುವವರೆಗೆ ಫೋನಿನಿಂದ ಏನೂ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ. ಸಾಲುಗಳು ಒಳಗೆ ಸೇರುತ್ತವೆ, ರವಾನೆ ಆಗುವುದಿಲ್ಲ.</li>
+  <li>ಆ ಕಾರ್ಡ್ ಗೆ ಉತ್ತರ ಕೊಡುವವರೆಗೆ ಆಟದ ಸಂಖ್ಯೆಗಳ ಒಂದೂ ಸಾಲು ಫೋನಿನಿಂದ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ. ಸಾಲುಗಳು ಒಳಗೆ ಸೇರುತ್ತವೆ, ರವಾನೆ ಆಗುವುದಿಲ್ಲ. ಕ್ರ್ಯಾಷ್ ಸೇವೆ ಒಂದೇ ಅಪವಾದ: ಪ್ಲೇಟೆಸ್ಟ್ ಡೇಟಾ ಆನ್ ಇದ್ದರೆ ಅದು ಆಟ ತೆರೆದ ಕ್ಷಣದ್ದೇ ಸುರು ಆಗುತ್ತದೆ, ಆದ್ದರಿಂದ ನೀವು ಈ ಕಾರ್ಡ್ ನಲ್ಲಿ ಇರುವಾಗಲೇ ಆಟ ಕೆಟ್ಟು ಬಿದ್ದರೆ ಆ ಕೋಡ್ ಪಟ್ಟಿ ನೀವು ಏನೂ ಬರೆಯುವ ಮೊದಲೇ ಹೋಗಬಹುದು. ಅದರಲ್ಲಿ ಇನ್ ಸ್ಟಾಲ್ ಸಂಖ್ಯೆ ಇರುತ್ತದೆ, ಹೆಸರು ಇರುವುದಿಲ್ಲ.</li>
 </ul>
 
 <h3>ಕಳಿಸುವ ಪ್ರತಿ ಸಾಲಿನ ಜೊತೆ ಏನು ಇರುತ್ತದೆ</h3>
@@ -263,8 +288,10 @@
   <li><code>device_model</code>: ನಿಮ್ಮ ಫೋನ್ ತಾನೇ ಹೇಳುವ ಮಾಡೆಲ್ ಹೆಸರು, ಉದಾಹರಣೆಗೆ <code>SM-T970</code>.</li>
   <li><code>gpu</code>: ಗ್ರಾಫಿಕ್ಸ್ ಚಿಪ್ ಹೆಸರು, ಉದಾಹರಣೆಗೆ <code>Adreno (TM) 650</code>.</li>
   <li><code>device_class</code>: <code>phone</code>, <code>tablet</code> ಅಥವಾ <code>desktop</code>. ಸ್ಕ್ರೀನ್ ನ ಇಂಚಿನ ಅಳತೆಯಿಂದ ಇದು ತೀರ್ಮಾನ ಆಗುತ್ತದೆ.</li>
-  <li><code>platform</code>, <code>app_version</code>, <code>engine</code>, <code>$lib</code>: ಆಟ ಯಾವ ಸಿಸ್ಟಮ್ ನಲ್ಲಿ ಓಡುತ್ತದೆ, ಯಾವ ಆವೃತ್ತಿ, ಮತ್ತು <code>unity</code>, <code>turncraft-unity</code> ಎಂಬ ಎರಡು ಸ್ಥಿರ ಲೇಬಲ್.</li>
+  <li><code>platform</code>, <code>app_version</code>, <code>engine</code>, <code>build_kind</code>, <code>$lib</code>: ಆಟ ಯಾವ ಸಿಸ್ಟಮ್ ನಲ್ಲಿ ಓಡುತ್ತದೆ, ಯಾವ ಆವೃತ್ತಿ, ಇದು ಸ್ಟೋರ್ ನ ಆವೃತ್ತಿಯೋ ಕೋಟೆಯ ಆವೃತ್ತಿಯೋ, ಮತ್ತು <code>unity</code>, <code>turncraft-unity</code> ಎಂಬ ಎರಡು ಸ್ಥಿರ ಲೇಬಲ್.</li>
   <li><code>tester_code</code>: ಆ ಮೊದಲ ಕಾರ್ಡ್ ನ ಹೆಸರು, ಅಥವಾ <code>anonymous</code> ಎಂಬ ಪದ.</li>
+  <li>ಅಂಗಡಿಯ ಬಗ್ಗೆ ಸುಮಾರು ಹನ್ನೆರಡು ಸಂಖ್ಯೆ ಗಳು ಪ್ರತಿ ಸಾಲಿನಲ್ಲೂ ಇರುತ್ತವೆ, ಸುಮಾರು ಪ್ರತಿ ಸೆಕೆಂಡ್ ಗೂ ಒಮ್ಮೆ ತಾಜಾ ಆಗುತ್ತವೆ: ದಿನ, ವಾರ, ಅಧ್ಯಾಯ, ಡಬ್ಬಿಯ ಹಣ, ರೋಕಾ, ಕೀರ್ತಿ, ಅಭಿಮಾನಿ ಗಳು, ಸಾಲ ಮತ್ತು ಅದಕ್ಕೆ ಎಷ್ಟು ದಿನ ಬಾಕಿ ಇದೆ, ಎಷ್ಟು ಸಾಮಾನು ಇದೆ, ಎಷ್ಟು ಆರ್ಡರ್ ತೆಗೆದುಕೊಂಡು ಎಷ್ಟು ಕೊಟ್ಟಿರಿ, ಎಷ್ಟು ತುಂಡು ಕೆಟ್ಟುಹೋದವು, ಯಾವ ಪುಟ ತೆರೆದಿದೆ, ಲೇತ್ ನಲ್ಲಿ ಎಷ್ಟು ಹೊತ್ತು ಇದ್ದಿರಿ. ಇವೆಲ್ಲ ಆಟದ ಒಳಗಿನ ಎಣಿಕೆ ಗಳು. ಇದು ನಿಮ್ಮ ಬ್ಯಾಂಕಿನ ಹಣ ಅಲ್ಲ, ಮತ್ತು ಇದರಿಂದ ನಿಮ್ಮನ್ನು ಗುರುತಿಸಲು ಸಾಧ್ಯ ಇಲ್ಲ.</li>
+  <li>ಕ್ರ್ಯಾಷ್ ಸೇವೆಗೂ ಇದೇ ಎರಡು ಸಂಗತಿಗಳು ಸಿಗುತ್ತವೆ, ಯಾವ ರನ್ ಒಡೆದಿದೆ ಎಂದು ಗೊತ್ತಾಗಲು: ಇನ್ ಸ್ಟಾಲ್ ಸಂಖ್ಯೆ ಬಳಕೆದಾರರ ಐಡಿ ಆಗಿ, ನಿಮ್ಮ ಹೆಸರು (ಅಥವಾ <code>anonymous</code>) ಬಳಕೆದಾರರ ಹೆಸರು ಆಗಿ. ಅದಕ್ಕೆ ಆಟದ ಸಂಖ್ಯೆಗಳು ಸಿಗುವುದಿಲ್ಲ; PostHog ಗೆ ನಿಮ್ಮ ಬಗ್ ನೋಟ್ ಗಳು ಸಿಗುವುದಿಲ್ಲ.</li>
 </ul>
 
 <h3>ನಿಮ್ಮ ಆಟದ ಬಗ್ಗೆ ಏನು ಬರೆಯುತ್ತದೆ</h3>
@@ -280,12 +307,28 @@
   <li>ಕೋಚ್ ಸೂಚನೆ ಬಂತು, ಅದು ಯಾವ ರೀತಿ ಎಂದು.</li>
   <li>ಆಟದ ಹಣ ಖರ್ಚು ಮಾಡಿರಿ, ಎಷ್ಟು ಎಂದು.</li>
   <li>ಅರ್ಲಿ ಬರ್ಡ್ ಪಾಸ್ ಬಟನ್ ಒತ್ತಿದರೆ, ಅಥವಾ ಅದನ್ನು ಖರೀದಿಸಿದರೆ ಅಥವಾ ಮರಳಿ ಪಡೆದರೆ. ಆ ಸಾಲಿನಲ್ಲಿ ಉತ್ಪನ್ನದ ಕೋಡ್ (<code>family_pass</code>) ಮಾತ್ರ, ಮತ್ತು ವಿಫಲವಾದರೆ ಒಂದು ಸಣ್ಣ ಕಾರಣ. ಕಾರ್ಡ್ ಸಂಖ್ಯೆ, ಆರ್ಡರ್ ಸಂಖ್ಯೆ ಅಥವಾ ಬೆಲೆ ಎಂದೂ ಇರುವುದಿಲ್ಲ.</li>
+  <li>ನೀವು ಒಂದು ಸೆಟ್ಟಿಂಗ್ ಬದಲಾಯಿಸಿರಿ. ಯಾವುದು ಎಂದು, ಈಗ ಏನಿದೆ ಎಂದು.</li>
+  <li>ಲೇತ್ ನಲ್ಲಿ ಒಂದು ಸಲ ಕೆಲಸ ಮುಗಿಯಿತು. ಆ ಸಾಲಿನಲ್ಲಿ ಅತಿಯಾಗಿ ಹೆಚ್ಚು ಮಾಹಿತಿ ಇರುತ್ತದೆ: ಎಷ್ಟು ಹೊತ್ತು ಓಡಿತು, ಎಷ್ಟು ಮರ ಕಡೆದುಹೋಯಿತು, ಕಟ್ ನಲ್ಲಿ ಮರ ಚೀಳಿತ್ತೋ, ಹಿಡಿದುಕೊಳ್ಳುತ್ತೋ, ಅಲುಗಾಡುತ್ತೋ, ಒಡೆಯುತ್ತೋ, ಸುತ್ತುಗಳ ವೇಗ ಎಷ್ಟಿತ್ತು, ಮತ್ತು ಆರ್ಡರ್ ಕೇಳಿದ ಅಳತೆಗೆ ಎಷ್ಟು ವ್ಯತ್ಯಾಸ ಉಳಿಯಿತು.</li>
+  <li>ಆಟ ನಿಧಾನ ಆಯಿತು. ಒಂದು ಸೆಕೆಂಡಿಗೆ ಎಷ್ಟು ಚಿತ್ರ (ಎಫ್ ಪಿಎಸ್), ಚಿತ್ರಕ್ಕೆ ಎಷ್ಟು ಸಮಯ ಸಿಕ್ಕಿತು, ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಫ್ರೇಮ್ ರೇಟ್, ಆಟ ತಾನೇ ಆಯ್ಕೆ ಮಾಡಿಕೊಂಡ ಚಿತ್ರದ ಗುಣಮಟ್ಟ, ನೆರಳಿನ ಸೆಟ್ಟಿಂಗ್, ಫೋನ್ ನ ಬೇಗ ಇಳಿಯುವ ಜಾಗ ಎಷ್ಟಿದೆ, ಬ್ಯಾಟರಿ ಸೇವಿಂಗ್ ಆನ್ ಇತ್ತೇ, ಸ್ಕ್ರೀನ್ ನ ಅಳತೆ.</li>
+  <li>ನಿಮ್ಮ ಫೋನಿನ ವೈಬ್ರೇಟರ್ ಏನು ಮಾಡಬಲ್ಲದು: ಮೋಟಾರ್ ಇದೆಯೇ, Android ಕೊಡುವ ಬಜ್ ಆಕೃತಿ ಗಳು ಯಾವುವು, ಎಷ್ಟು ಜೋರ್ ಗೆ ಬಜ್ ಮಾಡಬೇಕು ಎಂದು ಹೇಳಲು ಆಗುತ್ತದೇ, ಮತ್ತು ಆಟ ಯಾವ ದಾರಿ ಆಯ್ಕೆ ಮಾಡಿಕೊಂಡಿತು.</li>
+  <li>ಒಂದು ಬಾಕ್ಸ್ / ಡೈಲಾಗ್ ನಿಮ್ಮ ಸ್ಕ್ರೀನ್ ನಲ್ಲಿ ಸರಿಯಾಗಿ ಇತ್ತೇ: ಅದರ ಹೆಸರು, ಅದಕ್ಕೆ ಕೊಟ್ಟ ಅಳತೆ, ಗಡಿಯಿಂದ ಹೊರಗೆ ಹೋಯಿತೋ ಅಥವಾ ಕತ್ತರಿಸಿಹೋಯಿತೋ, ಸ್ಕ್ರೀನ್ ನ ಪಿಕ್ಸೆಲ್ ಮತ್ತು ಡಪಿ. ನನ್ನ ಬಳಿಯೇ ಇಲ್ಲದ ಟ್ಯಾಬ್ ಲ್ಟ್ ನಲ್ಲಿ ಲೇಔಟ್ ತಪ್ಪಾದರೆ ಅದು ನನಗೆ ತಿಳಿಯುವ ದಾರಿ ಇದೇ.</li>
+  <li>ಕಥೆಯ ಒಳಗಿನ ಹಣ. ನೀವು ಮರ ಅಥವಾ ಉಪಕರಣ ಕೊಂಡಿರಿ: ಯಾವುದು, ಆಟದೊಳಗಿನ ಬೆಲೆ ಎಷ್ಟು, ಡಬ್ಬಿಯಲ್ಲಿ ಎಷ್ಟು ಉಳಿಯಿತು. ಬ್ಯಾಂಕಿಗೆ ಕಟ್ಟಿರಿ: ಎಷ್ಟು ಕಟ್ಟಿದೆರಿ, ಆಮೇಲೆ ಹಣ ಮತ್ತು ಸಾಲ ಎಷ್ಟಿದೆ. ಸಾಲದ ದಿನ ತಪ್ಪಿಹೋಯಿತು: ಆ ದಿನ, ಸಾಲ ಎಷ್ಟು, ಎಷ್ಟು ದಿನ ವಿಳಂಬ ಆಯಿತು, ಎಷ್ಟು ಸಲ ಗಡುವು ಹೆಚ್ಚಿಸಿಕೊಂಡಿದೆರಿ. ಅಥವಾ ಡೆಪಾಟ್ ನಲ್ಲಿ ಏನೂ ಕೊಳ್ಳಲಾಗದ ಸ್ಥಿತಿ ಬಂತು. ಇವೆಲ್ಲ ಆಟದ ರೂಪಾಯಿ, ನಿಮ್ಮ ನಿಜವಾದ ಹಣ ಅಲ್ಲ; ಪಾವತಿ ಸಂಸ್ಥೆ ಗಳಿಗೆ ಇದು ಹೋಗುವುದಿಲ್ಲ.</li>
+  <li>ಒಂದು ಅಧ್ಯಾಯದ ಆರ್ಡರ್ ಮತ್ತೆ ಮಾಡಿರಿ, ಅದಕ್ಕೆ ಎಷ್ಟು ನಕ್ಷತ್ರ ಸಿಕ್ಕಿತು.</li>
+  <li>ಸುರು ಮಾಡುವ ಹಂತ ಗಳು: ನೀವು ಯಾವ ಹಂತ ತಲುಪಿದೆರಿ, ಯಾವ ದಿನ. ಅಜ್ಜನ ಕೋಚ್ ಕಾರ್ಡ್: ಯಾವುದು ಬಂತು, ನೀವು ಅದನ್ನು ಮುಚ್ಚಿದೆರೋ ಕೇಳಿದ ಕೆಲಸ ಮಾಡಿದೆರೋ ಹಿಂದೆ ಹೋಗಿದೆರೋ.</li>
+  <li>ಅಂಗಡಿಯಲ್ಲಿ ಚಿತ್ರ ತೆಗೆದಿರಿ, ಅಥವಾ ಒಂದು ಚಿತ್ರ ಉಳಿಸಿದೆರಿ. ಸಾಲಿನಲ್ಲಿ ದಿನ ಮತ್ತು ಸ್ಕ್ರೀನ್, ಅಥವಾ ಆ ಚಿತ್ರದ ಹೆಸರು. ಚಿತ್ರ ಎಂದೂ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ.</li>
+</ul>
+
+<h3>ಏನಾದರೂ ಕೆಟ್ಟು ಬಿದ್ದಾಗ ಏನು ಹೋಗುತ್ತದೆ</h3>
+<ul>
+  <li><strong>ಕ್ರ್ಯಾಷ್.</strong> ಆಟ ಕೆಟ್ಟು ಬಿದ್ದರೆ ಕ್ರ್ಯಾಷ್ ಸೇವೆಗೆ ದೋಷವೇ ಸಿಗುತ್ತದೆ: ಯಾವ ಕೋಡ್ ಓಡುತ್ತಿತ್ತು ಎಂಬ ಪಟ್ಟಿ, ನೀವು ಯಾವ ಸ್ಕ್ರೀನ್ ನಲ್ಲಿ ಇದ್ದಿರಿ, ಅದರ ಮೊದಲು ನೀವು ತೆರೆದ ಪರದೆಗಳ ಪಟ್ಟಿ, ಫೋನಿನ ಮಾಡೆಲ್, Android ಆವೃತ್ತಿ, ಮೆಮೊರಿ, ಮತ್ತು ಯಾವ ಬಿಲ್ಡ್ ಎಂದು. ನಿಮ್ಮ ಪರದೆಯ ರೆಕಾರ್ಡಿಂಗ್ ಸಿಗುವುದಿಲ್ಲ. ನಿಮ್ಮ ಬೇರೆ ಆಟಗಳ ಪಟ್ಟಿ ಸಿಗುವುದಿಲ್ಲ. ನಿಮ್ಮ ಸೇವ್ ಫೈಲ್ ಅನ್ನು ಅದು ಓದುವುದಿಲ್ಲ.</li>
+  <li><strong>ನೀವು ಕಳಿಸುವ ನೋಟ್.</strong> ಟ್ಯಾಬ್ಲೆಟ್ ಅನ್ನು ಅಲುಗಾಡಿಸಿ, ಅಥವಾ Menu ನಲ್ಲಿ <strong>Report a Bug</strong> ಒತ್ತಿ, ಒಂದು ಕಾರ್ಡ್ ಬರುತ್ತದೆ; ಅದರಲ್ಲಿ ಒಂದು ಪೆಟ್ಟಿಗೆ. ನೀವು ಬರೆದದ್ದು ಹಾಗೇ ಹೋಗುತ್ತದೆ, ಮತ್ತು ನೀವು ನೋಡುತ್ತಿರುವ ಪರದೆಯ ಚಿತ್ರವೂ ಜೊತೆಗೆ ಹೋಗುತ್ತದೆ ಅದನ್ನು ಆ ಪರದೆಯಲ್ಲಿಯೇ ಆಫ್ ಮಾಡದಿದ್ದರೆ. ಆ ಚಿತ್ರ ಆಟದ ಸ್ವಂತ ಅಂಗಡಿಯ ಚಿತ್ರ, ಆ ಕ್ಷಣದ್ದೇ. ಆಟ ನಿಮ್ಮ ಕ್ಯಾಮೆರಾ ತೆರೆಯುವುದಿಲ್ಲ, ನಿಮ್ಮ ಫೋಟೋ ಗ್ಯಾಲರಿ ಓದುವುದಿಲ್ಲ.</li>
+  <li><strong>ಎರಡನ್ನೂ ಒಂದೇ ಸ್ವಿಚ್ ನಿಲ್ಲಿಸುತ್ತದೆ.</strong> <strong>Playtest Data: Off</strong> ಮಾಡಿದರೆ ಕ್ರ್ಯಾಷ್ ಸೇವೆ ಮುಚ್ಚುತ್ತದೆ, <strong>Report a Bug</strong> ಮರೆಯಾಗುತ್ತದೆ, ಮತ್ತು ಆಮೇಲೆ ಅಲುಗಾಡಿಸಿದರೆ "ಆಫ್ ಮಾಡಿರುವುದರಿಂದ ಏನೂ ಕಳಿಸಲು ಸಾಧ್ಯ ಇಲ್ಲ" ಎಂಬ ಒಂದೇ ಸಾಲು ತೋರಿಸುತ್ತದೆ.</li>
 </ul>
 
 <h3>ಫೋನಿನಲ್ಲಿಯೇ ಉಳಿಯುವದೇನು, ಎಂದೂ ಕಳಿಸದದೇನು</h3>
 <ul>
-  <li><strong>ನಿಮ್ಮ ಸೇವ್.</strong> ದಿನ, ಡಬ್ಬಿಯ ಹಣ, ಆರ್ಡರ್ ಗಳು, ನೀವು ಮಾಡಿದ ಪ್ರತಿ ತುಂಡು, ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಅಂಗಡಿಯ ಅಲಂಕಾರ. ಇದೆಲ್ಲ ಆಟದ ಸ್ವಂತ ಫೋಲ್ಡರ್ ನಲ್ಲಿ ಇರುತ್ತದೆ. ಇದೇ ಒಂದೇ ನಕಲು. ಕ್ಲೌಡ್ ಬ್ಯಾಕಪ್ ಇಲ್ಲ.</li>
-  <li><strong>ಚಿತ್ರಗಳು.</strong> ಆಟ ತನ್ನ ಅಂಗಡಿಯ ಪರದೆಯ ಚಿತ್ರ ತೆಗೆದು JPEG ಫೈಲ್ ಆಗಿ ಇಡುತ್ತದೆ, ಗ್ಯಾಲರಿ ಮತ್ತು TurnGram ಫೀಡ್ ಗಾಗಿ. TurnGram ಎಂಬುದು ಕಥೆಯ ಭಾಗ, ನಿಜವಾದ ಸೋಷಿಯಲ್ ನೆಟ್ ವರ್ಕ್ ಅಲ್ಲ. ಆ ಚಿತ್ರಗಳನ್ನು ಎಲ್ಲಿಗೂ ಪೋಸ್ಟ್ ಮಾಡಲು ಸಾಧ್ಯ ಇಲ್ಲ. ಆ ಫೈಲ್ ಗಳನ್ನು ಬರೆಯುವ ಕೋಡ್ ಫೋನಿಗೆ ಮಾತ್ರ ಬರೆಯುತ್ತದೆ, ಫೋನಿನಿಂದ ಮಾತ್ರ ಓದುತ್ತದೆ.</li>
+  <li><strong>ನಿಮ್ಮ ಸೇವ್.</strong> ದಿನ, ಡಬ್ಬಿಯ ಹಣ, ಆರ್ಡರ್ ಗಳು, ನೀವು ಮಾಡಿದ ಪ್ರತಿ ತುಂಡು, ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಅಂಗಡಿಯ ಅಲಂಕಾರ. ಇದೆಲ್ಲ ಆಟದ ಸ್ವಂತ ಫೋಲ್ಡರ್ ನಲ್ಲಿ ಇರುತ್ತದೆ. ಇದೇ ಒಂದೇ ನಕಲು. ಕ್ಲೌಡ್ ಬ್ಯಾಕಪ್ ಇಲ್ಲ. ಆ ಫೈಲ್ ಎಂದೂ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ, ಎರಡು ಸೇವೆಗಳೂ ಅದನ್ನು ಓದುವುದಿಲ್ಲ. ಒಳಗಿನ ಕೆಲವು ಸಂಖ್ಯೆ ಗಳು (ದಿನ, ಹಣ, ಸಾಲ) ಮೇಲೆ ಬರೆದ ಹಾಗೆ ಪ್ರತಿ ಸಾಲಿನಲ್ಲೂ ಎಣಿಕೆ ಗಳಾಗಿ ಬರುತ್ತವೆ.</li>
+  <li><strong>ಚಿತ್ರಗಳು.</strong> ಆಟ ತನ್ನ ಅಂಗಡಿಯ ಪರದೆಯ ಚಿತ್ರ ತೆಗೆದು JPEG ಫೈಲ್ ಆಗಿ ಇಡುತ್ತದೆ, ಗ್ಯಾಲರಿ ಮತ್ತು TurnGram ಫೀಡ್ ಗಾಗಿ. TurnGram ಎಂಬುದು ಕಥೆಯ ಭಾಗ, ನಿಜವಾದ ಸೋಷಿಯಲ್ ನೆಟ್ ವರ್ಕ್ ಅಲ್ಲ. ಆ ಚಿತ್ರಗಳನ್ನು ಎಲ್ಲಿಗೂ ಅಪ್ ಲೋಡ್ ಮಾಡುವುದಿಲ್ಲ. ಆ ಫೈಲ್ ಗಳನ್ನು ಬರೆಯುವ ಕೋಡ್ ಫೋನಿಗೆ ಮಾತ್ರ ಬರೆಯುತ್ತದೆ, ಫೋನಿನಿಂದ ಮಾತ್ರ ಓದುತ್ತದೆ. ಗ್ಯಾಲರಿಗೆ ಸೇವ್ ಮಾಡುವ ಬಟನ್ ಒಂದು ಚಿತ್ರವನ್ನು ನಿಮ್ಮ ಸ್ವಂತ Pictures ಫೋಲ್ಡರ್ ಗೆ ನಕಲು ಮಾಡುತ್ತದೆ, ಎಲ್ಲಿಗೂ ಕಳಿಸುವುದಿಲ್ಲ. ಫೋನಿನಿಂದ ಹೊರಗೆ ಹೋಗುವ ಒಂದೇ ಚಿತ್ರ: ನೀವು ಬಗ್ ನೋಟ್ ಗೆ ಅಟ್ಟುವ ಚಿತ್ರ, ಮತ್ತು ಅದನ್ನೂ ಆ ಪರದೆಯಲ್ಲಿ ಆಫ್ ಮಾಡಬಹುದು.</li>
   <li><strong>ನಿಮ್ಮ ಸೆಟ್ಟಿಂಗ್.</strong> ಸೌಂಡ್ ಆನ್ ಅಥವಾ ಆಫ್, ವೈಬ್ರೇಷನ್ ಶಕ್ತಿ, ಬೆರಳಿನ ಆಫ್ ಸೆಟ್, ಪೆನ್ ಒತ್ತಡ ಹೊಂದಿಸುವ ರೀತಿ, ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಫ್ರೇಮ್ ರೇಟ್, ಪ್ಲೇಟೆಸ್ಟ್ ಡೇಟಾ ಆನ್ ಇದೆಯೇ, ಮತ್ತು ಮೊದಲ ಕಾರ್ಡ್ ನ ಹೆಸರು.</li>
 </ul>
 
@@ -296,7 +339,7 @@
   <li class="no">ನೀವು ಎಲ್ಲಿ ಇದ್ದೀರಿ ಎಂಬ ಮಾಹಿತಿ ಇಲ್ಲ. ಹತ್ತಿರದದ್ದೂ ಇಲ್ಲ, ದೂರದದ್ದೂ ಇಲ್ಲ. ಆಟ ಸ್ಥಳದ ಅನುಮತಿ ಎಂದೂ ಕೇಳುವುದಿಲ್ಲ.</li>
   <li class="no">ಸಂಪರ್ಕ ಪಟ್ಟಿ ಇಲ್ಲ. ಕ್ಯಾಮೆರಾ ಇಲ್ಲ. ಮೈಕ್ ಇಲ್ಲ. ನಿಮ್ಮ ಫೋಟೋ ಗ್ಯಾಲರಿ ಅಥವಾ ಕಡತ ಗಳಿಗೆ ಪ್ರವೇಶ ಇಲ್ಲ. ಈ ಆವೃತ್ತಿಯಲ್ಲಿ ಇಂಟರ್ನೆಟ್, ವೈಬ್ರೇಟ್ ಮತ್ತು Google Play ನ billing ಅನುಮತಿ ಮಾತ್ರ ಇವೆ.</li>
   <li class="no">ಜಾಹೀರಾತು ಐಡಿ ಇಲ್ಲ, ಆಟವನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡುವ ಕೋಡ್ ಇಲ್ಲ, ಸೋಷಿಯಲ್ ನೆಟ್ ವರ್ಕ್ ಸೈನ್ ಇನ್ ಇಲ್ಲ, ಜಾಹೀರಾತು ಸಂಸ್ಥೆ ಇಲ್ಲ. ಈ ಆವೃತ್ತಿಯಲ್ಲಿ ಜಾಹೀರಾತಿನ ಕೋಡ್ ಇದ್ದೇ ಇಲ್ಲ.</li>
-  <li class="no">ಕ್ರ್ಯಾಷ್ ರಿಪೋರ್ಟ್ ಇಲ್ಲ, ಎರರ್ ಲಾಗ್ ಇಲ್ಲ, ಪರದೆಯ ರೆಕಾರ್ಡಿಂಗ್ ಇಲ್ಲ, ನೀವು ಒತ್ತುವ ಕೀಲಿಗಳು ರೆಕಾರ್ಡ್ ಆಗುವುದಿಲ್ಲ, ನಿಮ್ಮ ಬೇರೆ ಆಟಗಳ ಪಟ್ಟಿ ಇಲ್ಲ, ಕಾಲ್ ಲಾಗ್ ಇಲ್ಲ, ಸಂದೇಶ ಗಳು ಇಲ್ಲ.</li>
+  <li class="no">ಪರದೆಯ ರೆಕಾರ್ಡಿಂಗ್ ಇಲ್ಲ, ನೀವು ಒತ್ತುವ ಕೀಲಿಗಳು ರೆಕಾರ್ಡ್ ಆಗುವುದಿಲ್ಲ, ನಿಮ್ಮ ಬೇರೆ ಆಟಗಳ ಪಟ್ಟಿ ಇಲ್ಲ, ಕಾಲ್ ಲಾಗ್ ಇಲ್ಲ, ಸಂದೇಶ ಗಳು ಇಲ್ಲ. ಮೇಲೆ ಬರೆದ ಕ್ರ್ಯಾಷ್ ರಿಪೋರ್ಟ್ ಗಳು ಆಟ ಕೆಟ್ಟು ಬಿದ್ದಾಗ ಹೋಗುವ ಏಕೈಕ ವಿಷಯ; ಅವುಗಳಲ್ಲಿ ಕೋಡ್ ಪಟ್ಟಿ ಇರುತ್ತದೆ, ನಿಮ್ಮ ಪರದೆಯ ಚಿತ್ರ ಇರುವುದಿಲ್ಲ.</li>
   <li class="no">ಕಾರ್ಡ್ ಅಥವಾ ಬ್ಯಾಂಕ್ ವಿವರ ಆಟದ ಒಳಗೆ ಬರುವುದಿಲ್ಲ. ಆಟ ಮಾರುವ ಒಂದೇ ವಸ್ತು ಅರ್ಲಿ ಬರ್ಡ್ ಪಾಸ್; ಅದರ ಹಣ Google Play ನ ತನ್ನ ಪಾವತಿ ಪರದೆಯಲ್ಲಿ ಕೊಡುತ್ತೀರಿ. ಕಾರ್ಡ್ ಆಟಕ್ಕೆ ಕಾಣುವುದಿಲ್ಲ; ಖರೀದಿ ಆಯಿತೋ ಇಲ್ಲವೋ ಎಂಬುದಷ್ಟೇ ಗೊತ್ತಾಗುತ್ತದೆ.</li>
 </ul>
 <p>ಒಂದು ವಿಷಯ ಸ್ಪಷ್ಟವಾಗಿ ಹೇಳ್ತೀವಿ: Google "ಈ ಆಟ ಡೇಟಾ ಸಂಗ್ರಹಿಸುತ್ತದೇ" ಎಂದು ಕೇಳಿದರೆ ನಮ್ಮ ಉತ್ತರ <span class="yes">ಹೌದು</span>. ಮೇಲೆ ಬರೆದ ಸಾಲುಗಳನ್ನು ಸಂಗ್ರಹಿಸುತ್ತದೆ. ಇದು ಸಂಪೂರ್ಣ ಅನಾಮಧೇಯ ಆಟ ಅಲ್ಲ, ಏಕೆಂದರೆ ಒಂದು ಸ್ಥಿರ ಇನ್ ಸ್ಟಾಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ನಿಮ್ಮ ಫೋನ್ ಮಾಡೆಲ್ ನನ್ನು ಇಡುತ್ತದೆ, ಮತ್ತು ನೀವು ಬರೆದ ಹೆಸರು ಇರಬಹುದು. "ಇದು ಅನಾಮಧೇಯ" ಎಂದು ನಾವು ಹೇಳುವುದಿಲ್ಲ.</p>
@@ -307,15 +350,18 @@
   <li>ಯಾವ ಆರ್ಡರ್ ಗಳಿಂದ ರೀವಿಂಡ್ ಮತ್ತು ಚೂರು ಜಾಸ್ತಿ ಆಗುತ್ತದೆ ಎಂದು ಗೊತ್ತಾದರೆ, ಕಲಿಸುವ ಹಂತ ಗಳು ಮತ್ತು ಅಳತೆಯ ಕಟ್ಟುಪಾಡು ಸರಿ ಮಾಡಬಹುದು.</li>
   <li>ಯಾವ ಮರ, ಯಾವ ಸಾಧನ, ಯಾವ ಫ್ರೇಮ್ ರೇಟ್ ನಿಧಾನ ಎಂದು ಗೊತ್ತಾದರೆ, ಆಟ ತನ್ನ ಚಿತ್ರದ ಗುಣಮಟ್ಟ ಸರಿಯಾಗಿ ಆಯ್ಕೆ ಮಾಡುತ್ತದೆ.</li>
   <li>ಜನರು ಎಷ್ಟು ಹೊತ್ತು ಆಡುತ್ತಾರೆ, ಯಾವ ಪುಟದಲ್ಲಿ ನಿಲ್ಲಿಸುತ್ತಾರೆ.</li>
+  <li>ಯಾವ ಬಿಲ್ಡ್ ಕೆಟ್ಟು ಬೀಳುತ್ತದೆ, ಯಾವ ಸಾಧನದಲ್ಲಿ, ಆ ಮೊದಲು ಆಟಗಾರ ಏನು ಮಾಡುತ್ತಿದ್ದರು ಎಂದು. ಕ್ರ್ಯಾಷ್ ರಿಪೋರ್ಟ್ ಗಳೂ ಬಗ್ ನೋಟ್ ಗಳೂ ಇದಕ್ಕೇ; ಬೇರೆ ಯಾವ ಕಾರಣಕ್ಕೂ ಅಲ್ಲ.</li>
 </ul>
 <p>ಜಾಹೀರಾತಿಗಾಗಿ ಅಲ್ಲ. ಈ ಡೇಟಾ ಮಾರುವುದಿಲ್ಲ, ಜಾಹೀರಾತು ಸಂಸ್ಥೆ ಗಳಿಗೋ ಡೇಟಾ ಮಧ್ಯಸ್ಥರಿಗೋ ಕೊಡುವುದಿಲ್ಲ, ಬೇರೆ ಕಡೆ ಬಂದ ನಿಮ್ಮ ಮಾಹಿತಿಯೊಂದಿಗೆ ಸೇರಿಸುವುದಿಲ್ಲ. ಆಟ ಆಡಲು ಇದರಲ್ಲಿ ಒಂದೂ ಬೇಡ. ಪ್ಲೇಟೆಸ್ಟ್ ಡೇಟಾ ಆಫ್ ಮಾಡಿದರೂ ಅಂಗಡಿಯ ಎಲ್ಲ ಕೆಲಸ ಸರಿಯಾಗಿ ನಡೆಯುತ್ತದೆ.</p>
 
 <h2>ಇದು ಯಾರಿಗೆ ಹೋಗುತ್ತದೆ</h2>
 <ul>
-  <li><strong>PostHog</strong> ಎಂಬ analytics ಸೇವೆಗೆ. ಸಾಲುಗಳು HTTPS ಮೂಲಕ <code>us.i.posthog.com</code> ಗೆ ಹೋಗುತ್ತವೆ. analytics ಗೆ ಆಟ ತಾನೇ ಮಾತಾಡುವ ಒಂದೇ ವಿಳಾಸ ಇದು. ಇದಲ್ಲದೆ ಬೆಲೆ ತೋರಿಸಲು ಮತ್ತು ಖರೀದಿ ಮುಗಿಸಲು ಮಾತ್ರ Google Play ಜೊತೆ ಮಾತಾಡುತ್ತದೆ.</li>
+  <li><strong>PostHog</strong> ಎಂಬ analytics ಸೇವೆಗೆ. ಆಟದ ಸಂಖ್ಯೆಗಳ ಸಾಲುಗಳು HTTPS ಮೂಲಕ <code>us.i.posthog.com</code> ಗೆ ಹೋಗುತ್ತವೆ. ಆಟದ ಸಂಖ್ಯೆಗಳು ಹೋಗುವ ಒಂದೇ ಕಡೆ ಇದು.</li>
+  <li><strong>Sentry</strong> ಎಂಬ ಕ್ರ್ಯಾಷ್ ರಿಪೋರ್ಟ್ ಸೇವೆಗೆ. ಕ್ರ್ಯಾಷ್ ಸಾಲುಗಳೂ ನೀವು ಕಳಿಸುವ ಬಗ್ ನೋಟ್ ಗಳೂ HTTPS ಮೂಲಕ <code>o4512292021469184.ingest.us.sentry.io</code> ಎಂಬ ವಿಳಾಸಕ್ಕೆ ಹೋಗುತ್ತವೆ, ನಮ್ಮ ಒಂದೇ ಪ್ರಾಜೆಕ್ಟ್ ಗೆ. ಅದಕ್ಕೆ ಕೋಡ್ ಪಟ್ಟಿಗಳೂ ನಿಮ್ಮ ನೋಟೂ ಸಿಗುತ್ತವೆ; ಆಟದ ಸಂಖ್ಯೆಗಳು ಸಿಗುವುದಿಲ್ಲ.</li>
+  <li>ಆಟ ತಾನೇ ಮಾತಾಡುವ ಕಂಪನಿ ಗಳು ಇಬ್ಬರೇ. ಇದಲ್ಲದೆ ಬೆಲೆ ತೋರಿಸಲು ಮತ್ತು ಖರೀದಿ ಮುಗಿಸಲು ಮಾತ್ರ Google Play ಜೊತೆ ಮಾತಾಡುತ್ತದೆ.</li>
   <li>ಜಾಹೀರಾತು ಸಂಸ್ಥೆ ಗಳಿಗೆ ಅಲ್ಲ. ಡೇಟಾ ಖರೀದಿಸುವವರಿಗಲ್ಲ. ಡೇಟಾ ಮಧ್ಯಸ್ಥರಿಗಲ್ಲ. ಈ ಸಾಲುಗಳನ್ನು ಬೇರೆ ಕಂಪನಿಗೆ ಕೊಡುವುದಿಲ್ಲ.</li>
   <li>ನಿಮ್ಮ ಫೋನಿಗೆ ಸಿಗ್ನಲ್ ಇಲ್ಲದಿದ್ದರೆ, ಸಾಲುಗಳು ಆಟದ ಫೋಲ್ಡರ್ ನಲ್ಲಿ ಕಾಯುತ್ತವೆ, ಇಂಟರ್ನೆಟ್ ಸಿಕ್ಕ ಮೇಲೆ ಹೋಗುತ್ತವೆ.</li>
-  <li>ಪ್ಲೇಟೆಸ್ಟ್ ಡೇಟಾ ಆಫ್ ಮಾಡಿದ ಮೇಲೆ ಒಂದೂ ಸಾಲು ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ.</li>
+  <li>ಪ್ಲೇಟೆಸ್ಟ್ ಡೇಟಾ ಆಫ್ ಮಾಡಿದ ಮೇಲೆ ಒಂದೂ ಸಾಲು ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ, ಕ್ರ್ಯಾಷ್ ರಿಪೋರ್ಟ್ ನೋಟ್ ಎಂದೂ ಹೋಗುವುದಿಲ್ಲ.</li>
 </ul>
 
 <h2>ಅರ್ಲಿ ಬರ್ಡ್ ಪಾಸ್ ಖರೀದಿಸಿದರೆ ಏನಾಗುತ್ತದೆ</h2>
@@ -327,13 +373,14 @@
   <li>ನಿಮ್ಮ ಸೇವ್, ಸೆಟ್ಟಿಂಗ್ ಮತ್ತು ಚಿತ್ರಗಳು ನೀವು ಅಳಿಸುವವರೆಗೋ, ಆಟ ಅಳಿಸಿಹಾಕುವವರೆಗೋ ಇರುತ್ತವೆ. ಟೈಟಲ್ ಪರದೆಯಲ್ಲಿ ಎರಡು ಬಾರಿ ಒತ್ತಬೇಕಾದ ಬಟನ್ ಇದೆ: <strong>Tap Again to Erase Your Save</strong>. ಅದು ಸೇವ್ ಮತ್ತು ಅದರ ಹಳೆಯ ನಕಲು ಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ಆಟ ಅಳಿಸಿಹಾಕಿದರೆ ಫೋಲ್ಡರ್ ಇಡೀ ಹೋಗುತ್ತದೆ, ಚಿತ್ರಗಳೊಂದಿಗೆ.</li>
   <li>ಆಟ ತೆಗೆದ ಚಿತ್ರಗಳು, ನಿಮ್ಮ ಸೇವ್ ಅವುಗಳನ್ನು ಬೇಡದೆ ಇದ್ದ ಮೇಲೆ, ತಾವೇ ಅಳಿಸಿ ಹೋಗುತ್ತವೆ.</li>
   <li>ಇನ್ನೂ ರವಾನೆ ಆಗದ ಸಾಲುಗಳು ಆಟದ ಫೋಲ್ಡರ್ ನಲ್ಲಿ <code>analytics_queue.jsonl</code> ಎಂಬ ಸಣ್ಣ ಟೆಕ್ಸ್ಟ್ ಫೈಲ್ ನಲ್ಲಿ ಕಾಯುತ್ತವೆ, ಆಟ ಬಲವಂತವಾಗಿ ಮುಚ್ಚಿದರೂ ಉಳಿಯಲು. ಆಟ ಪ್ರತಿ 30 ಸೆಕೆಂಡ್ ಗೆ ರವಾನೆ ಪ್ರಯತ್ನ ಮಾಡುತ್ತದೆ, ಮತ್ತು ನೀವು ಆಟ ಬಿಟ್ಟು ಹೋಗುವಾಗ ಇನ್ನೊಮ್ಮೆ ಪ್ರಯತ್ನ ಮಾಡುತ್ತದೆ.</li>
-  <li>ಪ್ಲೇಟೆಸ್ಟ್ ಡೇಟಾ <strong>Off</strong> ಮಾಡಿದರೆ ಆ ಕ್ಯೂ ಫೈಲ್ ಅದೇ ಕ್ಷಣ ಅಳಿಸಿ ಹೋಗುತ್ತದೆ, ಅದರಲ್ಲಿ ಕಾಯುತ್ತಿದ್ದವೂ ಹೋಗುತ್ತವೆ.</li>
+  <li>ಕ್ರ್ಯಾಷ್ ಸೇವೆಯೂ ಅದೇ ಕಾರಣಕ್ಕೆ ನಿಮ್ಮ ಫೋನಿನಲ್ಲಿ ಒಂದು ಸಣ್ಣ ಫೋಲ್ಡರ್ ಇಡುತ್ತದೆ, ಮತ್ತು Android ಆಟವನ್ನು ಹಿನ್ನೆಲೆಗೆ ತಳ್ಳಿದಾಗ ಬಂದ್ ಮಾಡಿದಾಗ ಅದೂ ರವಾನೆ ಪ್ರಯತ್ನ ಮಾಡುತ್ತದೆ.</li>
+  <li>ಪ್ಲೇಟೆಸ್ಟ್ ಡೇಟಾ <strong>Off</strong> ಮಾಡಿದರೆ ಆ ಕ್ಯೂ ಫೈಲ್ ಅದೇ ಕ್ಷಣ ಅಳಿಸಿ ಹೋಗುತ್ತದೆ, ಅದರಲ್ಲಿ ಕಾಯುತ್ತಿದ್ದವೂ ಹೋಗುತ್ತವೆ. ಕ್ರ್ಯಾಷ್ ಸೇವೆಯೂ ಮುಚ್ಚುತ್ತದೆ, ಹೊಸದೇನೂ ಸೇರುತ್ತದೆ. ಈಗಾಗಲೇ ಎರಡೂ ಕಡೆ ತಲುಪಿದವು ನೀವು ಕೇಳುವವರೆಗೋ ಅಲ್ಲೇ ಇರುತ್ತವೆ, ಕೆಳಗೆ ವಿಳಾಸ ಇದೆ.</li>
 </ul>
-<h3>PostHog ಗೆ ತಲುಪಿದ ಮೇಲೆ</h3>
+<h3>PostHog ಅಥವಾ Sentry ಗೆ ತಲುಪಿದ ಮೇಲೆ</h3>
 <ul>
   <li>ಆಟ ಸಾಲುಗಳಿಗೆ ಯಾವ ಅವಧಿ ನಿಗದಿ ಮಾಡುವುದಿಲ್ಲ. ಆಟದಲ್ಲಿ ಅಳಿಸುವ ಬಟನ್ ಇಲ್ಲ, ಕೋಡ್ ನಲ್ಲಿ ಅವಧಿಯ ನಿಯಮ ಬರೆದಿಲ್ಲ.</li>
-  <li>ಆದ್ದರಿಂದ ಸಾಲುಗಳು ನಮ್ಮ analytics ಪ್ರಾಜೆಕ್ಟ್ ನಲ್ಲಿ ನಾವು ಅಳಿಸುವವರೆಗೋ, ಆ ಪ್ರಾಜೆಕ್ಟ್ ನ ರಿಟೆನ್ಷನ್ ಸೆಟ್ಟಿಂಗ್ ತೆಗೆದುಹಾಕುವವರೆಗೋ ಉಳಿಯುತ್ತವೆ.</li>
-  <li>ನೀವು ಕೇಳಿದರೆ, ನಿಮ್ಮ ಇನ್ ಸ್ಟಾಲ್ ಸಂಖ್ಯೆ ಹೊತ್ತು ಸಾಗುವ ಎಲ್ಲವನ್ನೂ ಅಳಿಸುತ್ತೇವೆ. ಈ ಪುಟದ ಭರವಸೆ ಅದೇ. ವಿಳಾಸ ಕೆಳಗಿದೆ.</li>
+  <li>ಆದ್ದರಿಂದ ಸಾಲುಗಳು ನಮ್ಮ ಎರಡು ಪ್ರಾಜೆಕ್ಟ್ ನಲ್ಲಿ ನಾವು ಅಳಿಸುವವರೆಗೋ, ಆ ಆಯಾ ಪ್ರಾಜೆಕ್ಟ್ ನ ರಿಟೆನ್ಷನ್ ಸೆಟ್ಟಿಂಗ್ ತೆಗೆದುಹಾಕುವವರೆಗೋ ಉಳಿಯುತ್ತವೆ. ಕ್ರ್ಯಾಷ್ ಪ್ರಾಜೆಕ್ಟ್ ನಲ್ಲಿ ನೀವು ಅಟ್ಟಿದ ಚಿತ್ರವೂ ಆ ನೋಟ್ ಇರುವಷ್ಟು ಕಾಲ ಇರುತ್ತದೆ.</li>
+  <li>ನೀವು ಕೇಳಿದರೆ, ನಿಮ್ಮ ಇನ್ ಸ್ಟಾಲ್ ಸಂಖ್ಯೆ ಹೊತ್ತು ಸಾಗುವ ಎಲ್ಲವನ್ನೂ ಅಳಿಸುತ್ತೇವೆ PostHog ಮತ್ತು Sentry ಎರಡರಲ್ಲೂ. ಈ ಪುಟದ ಭರವಸೆ ಅದೇ. ವಿಳಾಸ ಕೆಳಗಿದೆ.</li>
 </ul>
 
 <h2>ಮಕ್ಕಳ ಬಗ್ಗೆ ಒಂದು ಮಾತು</h2>
@@ -354,6 +401,7 @@
 <h3>ಅದರಿಂದ ನಾವು ಏನು ಮಾಡಬಹುದು</h3>
 <ul>
   <li>PostHog ನಲ್ಲಿ ಆ ವ್ಯಕ್ತಿಯ ರಿಕಾರ್ಡ್ ಮತ್ತು ಆ ಇನ್ ಸ್ಟಾಲ್ ಸಂಖ್ಯೆ ಹೊತ್ತ ಎಲ್ಲ ಸಾಲುಗಳನ್ನು ಅಳಿಸುತ್ತೇವೆ.</li>
+  <li>Sentry ನಲ್ಲಿ ಆ ಇನ್ ಸ್ಟಾಲ್ ಸಂಖ್ಯೆ ಹೊತ್ತ ಎಲ್ಲ ಕ್ರ್ಯಾಷ್ ರಿಪೋರ್ಟ್ ಗಳೂ ಬಗ್ ನೋಟ್ ಗಳೂ ಅಳಿಸುತ್ತೇವೆ, ಅವುಗಳ ಜೊತೆ ಇರುವ ಚಿತ್ರ ಸೇರಿದಂತೆ.</li>
   <li>ನಿಮ್ಮ ಬಗ್ಗೆ ಏನು ಇಟ್ಟಿದ್ದೀವಿ ಎಂದು ಹೇಳಿ, ಟೆಕ್ಸ್ಟ್ ಆಗಿ ನಕಲು ಕೊಡುತ್ತೇವೆ.</li>
 </ul>
 <h3>ಆಟ ಏನು ಮಾಡಲಾಗುವುದಿಲ್ಲ</h3>
@@ -367,7 +415,7 @@
 <p>ಆಟ ಹೊಸದೇನಾದರೂ ಸಂಗ್ರಹಿಸಲು ಸುರು ಮಾಡಿದರೆ, ಮೊದಲು ಈ ಪುಟಕ್ಕೆ ಆ ಹೊಸ ವಾಕ್ಯ ಮತ್ತು ಹೊಸ ದಿನಾಂಕ ಸೇರುತ್ತದೆ. ಮೇಲಿನ ದಿನಾಂಕ ನೀವು ಓದುತ್ತಿರುವ ಆವೃತ್ತಿಗೇ ಸಾಕು.</p>
 
 <h2>ಜಾರಿಯ ದಿನಾಂಕ</h2>
-<p>ಈ ನೀತಿ 19 ಅಕ್ಟೋಬರ್ 2026 ರಿಂದ ಜಾರಿಗೆ ಬರುತ್ತದೆ. ಇದು TurnCraft, Android ಪ್ಯಾಕೇಜ್ <code>com.piccassostudios.turncraft.unity</code>, ಆವೃತ್ತಿ 0.1.0 ಬಗ್ಗೆ ಮಾತ್ರ ಹೇಳುತ್ತದೆ.</p>
+<p>ಈ ನೀತಿ 21 ಅಕ್ಟೋಬರ್ 2026 ರಿಂದ ಜಾರಿಗೆ ಬರುತ್ತದೆ. ಇದು TurnCraft, Android ಪ್ಯಾಕೇಜ್ <code>com.piccassostudios.turncraft</code>, ಆವೃತ್ತಿ 0.1.31 ಬಗ್ಗೆ ಮಾತ್ರ ಹೇಳುತ್ತದೆ.</p>
 <p class="langnote">ಈ ಪುಟದ ಬಗ್ಗೆ ಪ್ರಶ್ನೆ ಇದ್ದರೆ ಅದೇ ಇಮೇಲ್ ವಿಳಾಸ ಬಳಸಿ.</p>
 </section>
 
