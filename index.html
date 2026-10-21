@@ -80,16 +80,16 @@
 
 <h1>TurnCraft: Ajja's Workshop: privacy notice</h1>
 <p class="kicker">Made by Poncho Interactive. This page says what the game does with information on your phone. Short sentences, no legal words, no small print.</p>
-<p class="meta">App: TurnCraft. Android package: <code>com.piccassostudios.turncraft</code>. Version this page describes: 0.1.31. Effective date: 21 October 2026. This page in Kannada: <a href="#kn">ಕನ್ನಡ</a>.</p>
+<p class="meta">App: TurnCraft. Android package: <code>com.poncho.turncraft</code>. Version this page describes: 0.1.41. Effective date: 21 October 2026. This page in Kannada: <a href="#kn">ಕನ್ನಡ</a>.</p>
 
 <div class="box">
 <h2>The short version</h2>
 <ul>
   <li>The game plays with no internet. You do not need an account, and there is no server that holds your progress.</li>
   <li>The game can send gameplay counts to one analytics service, PostHog: which orders you took, how long you played, how slow it ran on your device, and the numbers of your shop. It is a count of what happened, never a recording of the screen or your keystrokes.</li>
-  <li>When the game falls over, or hangs in one place and stops answering, it can send a crash report to a second service, Sentry, so we know which build broke. If you shake the tablet, the game can also send a note you typed, with a picture of the view you were looking at. Both go to Sentry, and only while playtest data is on.</li>
+  <li>When the game falls over, or hangs in one place and stops answering, it can send a crash report to a second service, Sentry, so we know which build broke. If you tap <strong>Report a Bug</strong> in the Menu, the game can also send a note you typed, with a picture of the view you were looking at. Both go to Sentry, and only while playtest data is on.</li>
   <li>On the first launch the game asks for a name. It is optional. Tap <strong>No thanks, Akki</strong> and no name of yours is ever sent.</li>
-  <li>Playtest data is on by default. Turn it off in the Menu sheet, on the button that reads <strong>Playtest Data: On</strong>. That one switch stops all three: the gameplay counts, the crash reports, and the shake-to-send note. Nothing else in the game changes.</li>
+  <li>Playtest data is on by default. Turn it off in the Menu sheet, on the button that reads <strong>Playtest Data: On</strong>. That one switch stops all three: the gameplay counts, the crash reports, and the note you send by tapping <strong>Report a Bug</strong> in the Menu. Nothing else in the game changes.</li>
   <li>The game's manifest carries four permission entries: internet, the right to buzz the vibration motor, Google Play's own billing permission, and Android's "is a network there?" check, which the game engine adds by itself. None of them asks you anything at the time, and none of them reaches your location, camera, files or accounts.</li>
   <li>The pictures the game takes of its own workshop are saved on your phone. They are never uploaded. The one exception is the picture you choose to attach to a bug note, and you can switch that off in the dialog before you send it.</li>
 </ul>
@@ -149,8 +149,8 @@
 <h3>When something breaks</h3>
 <ul>
   <li><strong>A crash.</strong> If the game falls over, or hangs in one place and stops answering for long enough that Android notices, our crash service gets the error itself: the list of code that was running (for a hang, what each thread of the game was waiting on), which screen you were on, the last few screens you walked through, the device model, the Android version, the memory, and which build this was. It does not get a recording of your screen. It does not get a list of your other apps. It does not read your save file.</li>
-  <li><strong>A note you send.</strong> Shake the tablet, or tap <strong>Report a Bug</strong> in the Menu, and a card opens with one box to write in. What you type goes as you wrote it, and a picture of the view you are standing in rides with it unless you switch that off in the same card. The picture is a render of the game's own workshop, made at that moment. The game never opens your camera and never reads your photo library.</li>
-  <li><strong>Both stop with the same switch.</strong> <strong>Playtest Data: Off</strong> closes the crash service, hides <strong>Report a Bug</strong>, and a shake then brings up one line telling you nothing can be sent until you turn it back on.</li>
+  <li><strong>A note you send.</strong> Tap <strong>Report a Bug</strong> in the Menu and a card opens with one box to write in. What you type goes as you wrote it, and a picture of the view you are standing in rides with it unless you switch that off in the same card. The picture is a render of the game's own workshop, made at that moment. The game never opens your camera and never reads your photo library.</li>
+  <li><strong>Both stop with the same switch.</strong> <strong>Playtest Data: Off</strong> closes the crash service and hides <strong>Report a Bug</strong> from the Menu, so there is nothing left to tap and nothing leaves the device.</li>
 </ul>
 
 <h3>What stays on your phone and is never sent</h3>
@@ -178,7 +178,7 @@
   <li>Which orders cause rewinds and scrapped pieces, so the teaching steps and the size tolerances can be changed.</li>
   <li>Which woods, which devices and which frame rates go slow, because the game picks its image quality from the device.</li>
   <li>How long people play, and which screen they stop on.</li>
-  <li>Which build falls over, on which device, and what the player was doing a moment before it did. That is what the crash reports and the shake notes are for, and nothing else.</li>
+  <li>Which build falls over, on which device, and what the player was doing a moment before it did. That is what the crash reports and the bug notes are for, and nothing else.</li>
 </ul>
 <p>Not for advertising. We do not sell this data, we do not hand it to advertisers or data brokers, and we do not join it to information about you from anywhere else. The game needs none of it to be playable: switch playtest data off and every single thing in the workshop still works.</p>
 
@@ -243,7 +243,7 @@
 <p>When the game starts collecting something new, this page gets the new sentence and a new date first. The date at the top is the date of the version you are reading.</p>
 
 <h2 id="date">Effective date</h2>
-<p>This version of the notice is effective from 21 October 2026. It describes TurnCraft, Android package <code>com.piccassostudios.turncraft</code>, version 0.1.31.</p>
+<p>This version of the notice is effective from 21 October 2026. It describes TurnCraft, Android package <code>com.poncho.turncraft</code>, version 0.1.41.</p>
 <p class="langnote">Questions about anything on this page: use the same email address.</p>
 
 <hr>
@@ -252,16 +252,16 @@
 <h1 id="kn">ಕನ್ನಡ: TurnCraft: Ajja's Workshop ಗೌಪ್ಯತೆ ನೀತಿ</h1>
 <p class="langnote">ಈ ಕೆಳಗಿನ ಭಾಗ ಮೇಲಿನ ಇಂಗ್ಲಿಷ್ ಪುಟದ ಅನುವಾದ. ಎಲ್ಲಿನಾದರೂ ಅರ್ಥ ಬದಲಾದರೆ ಮೇಲಿನ ಇಂಗ್ಲಿಷ್ ಭಾಗವೇ ನಿಜ.</p>
 <p class="kicker">ಇದನ್ನು ಮಾಡಿದ್ದು Poncho Interactive. ನಿಮ್ಮ ಫೋನಿನ ಮಾಹಿತಿಯನ್ನು ಈ ಆಟ ಏನು ಮಾಡುತ್ತದೆ ಎಂದು ಇಲ್ಲಿ ಹೇಳಿದ್ದೇವೆ. ಸಣ್ಣ ವಾಕ್ಯಗಳು. ಕಾನೂನಿನ ಕಠಿಣ ಪದಗಳಿಲ್ಲ.</p>
-<p class="meta">ಆಟ: TurnCraft. Android ಪ್ಯಾಕೇಜ್: <code>com.piccassostudios.turncraft</code>. ಈ ಪುಟ ವಿವರಿಸುವ ಆವೃತ್ತಿ: 0.1.31. ಜಾರಿಯ ದಿನಾಂಕ: 21 ಅಕ್ಟೋಬರ್ 2026.</p>
+<p class="meta">ಆಟ: TurnCraft. Android ಪ್ಯಾಕೇಜ್: <code>com.poncho.turncraft</code>. ಈ ಪುಟ ವಿವರಿಸುವ ಆವೃತ್ತಿ: 0.1.41. ಜಾರಿಯ ದಿನಾಂಕ: 21 ಅಕ್ಟೋಬರ್ 2026.</p>
 
 <div class="box">
 <h2>ಸಂಕ್ಷಿಪ್ತವಾಗಿ</h2>
 <ul>
   <li>ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದಿದ್ದರೂ ಆಟ ಸರಿಯಾಗಿ ನಡೆಯುತ್ತದೆ. ಅಕೌಂಟ್ ಬೇಡ. ನಿಮ್ಮ ಪ್ರಗತಿ ಇಡುವ ಯಾವ ಸರ್ವರ್ ಇಲ್ಲ.</li>
   <li>ಆಟದ ಬಗ್ಗೆ ಸಂಖ್ಯೆ ಗಳನ್ನು ಒಂದೇ ಸೇವೆಗೆ ಕಳಿಸಬಹುದು (analytics, PostHog): ಯಾವ ಆರ್ಡರ್ ತೆಗೆದುಕೊಂಡಿರಿ, ಎಷ್ಟು ಹೊತ್ತು ಆಡಿದೆರಿ, ನಿಮ್ಮ ಫೋನಿನಲ್ಲಿ ಎಷ್ಟು ನಿಧಾನ ಆಯಿತು, ಅಂಗಡಿಯ ಎಣಿಕೆ ಗಳು. ಇದು ಪರದೆಯ ರೆಕಾರ್ಡಿಂಗ್ ಅಲ್ಲ, ನೀವು ಒತ್ತುವ ಕೀಲಿಗಳ ಪಟ್ಟಿ ಅಲ್ಲ.</li>
-  <li>ಆಟ ಕೆಟ್ಟು ಬಿದ್ದಾಗ, ಅಥವಾ ಒಂದೇ ಕಡೆ ನಿಂತು ಪ್ರತಿಕ್ರಿಯೆ ಕೊಡದೆ ಹೋದಾಗ, ಒಂದು ಕ್ರ್ಯಾಷ್ ರಿಪೋರ್ಟ್ ಎರಡನೇ ಸೇವೆಗೆ (Sentry) ಹೋಗುತ್ತದೆ, ಯಾವ ಬಿಲ್ಡ್ ಒಡೆದಿದೆ ಎಂದು ಗೊತ್ತಾಗಲು. ನೀವು ಟ್ಯಾಬ್ಲೆಟ್ ಅನ್ನು ಅಲುಗಾಡಿಸಿದರೆ, ನೀವು ಬರೆದ ಒಂದು ನೋಟ್ ಮತ್ತು ನೀವು ನೋಡುತ್ತಿರುವ ಪರದೆಯ ಚಿತ್ರವೂ ಹೋಗಬಹುದು. ಎರಡೂ Sentry ಗೆ ಹೋಗುತ್ತವೆ, ಪ್ಲೇಟೆಸ್ಟ್ ಡೇಟಾ ಆನ್ ಇದ್ದಾಗ ಮಾತ್ರ.</li>
+  <li>ಆಟ ಕೆಟ್ಟು ಬಿದ್ದಾಗ, ಅಥವಾ ಒಂದೇ ಕಡೆ ನಿಂತು ಪ್ರತಿಕ್ರಿಯೆ ಕೊಡದೆ ಹೋದಾಗ, ಒಂದು ಕ್ರ್ಯಾಷ್ ರಿಪೋರ್ಟ್ ಎರಡನೇ ಸೇವೆಗೆ (Sentry) ಹೋಗುತ್ತದೆ, ಯಾವ ಬಿಲ್ಡ್ ಒಡೆದಿದೆ ಎಂದು ಗೊತ್ತಾಗಲು. Menu ಒಳಗೆ Report a Bug ಒತ್ತಿದರೆ, ನೀವು ಬರೆದ ಒಂದು ನೋಟ್ ಮತ್ತು ನೀವು ನೋಡುತ್ತಿರುವ ಪರದೆಯ ಚಿತ್ರವೂ ಹೋಗಬಹುದು. ಎರಡೂ Sentry ಗೆ ಹೋಗುತ್ತವೆ, ಪ್ಲೇಟೆಸ್ಟ್ ಡೇಟಾ ಆನ್ ಇದ್ದಾಗ ಮಾತ್ರ.</li>
   <li>ಮೊದಲ ಬಾರಿ ಆಟ ತೆರೆದಾಗ ಒಂದು ಹೆಸರು ಕೇಳುತ್ತದೆ. ಬೇಡ ಅಂದರೆ ಬಿಡಬಹುದು. <strong>No thanks, Akki</strong> ಒತ್ತಿದರೆ ನಿಮ್ಮ ಹೆಸರು ಎಂದೂ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ.</li>
-  <li>ಪ್ಲೇಟೆಸ್ಟ್ ಡೇಟಾ ಮೊದಲಿಂದಲೇ ಆನ್ ಇರುತ್ತದೆ. Menu ಒಳಗೆ <strong>Playtest Data: On</strong> ಬಟನ್ ಒತ್ತಿ ಆಫ್ ಮಾಡಿ. ಆ ಒಂದೇ ಸ್ವಿಚ್ ಮೂರನ್ನೂ ನಿಲ್ಲಿಸುತ್ತದೆ: ಸಂಖ್ಯೆಗಳು, ಕ್ರ್ಯಾಷ್ ರಿಪೋರ್ಟ್ ಗಳು, ಅಲುಗಾಡಿಸಿ ಕಳಿಸುವ ನೋಟ್. ಆಟದ ಬೇರೆ ಏನೂ ಕೆಟ್ಟದಾಗುವುದಿಲ್ಲ.</li>
+  <li>ಪ್ಲೇಟೆಸ್ಟ್ ಡೇಟಾ ಮೊದಲಿಂದಲೇ ಆನ್ ಇರುತ್ತದೆ. Menu ಒಳಗೆ <strong>Playtest Data: On</strong> ಬಟನ್ ಒತ್ತಿ ಆಫ್ ಮಾಡಿ. ಆ ಒಂದೇ ಸ್ವಿಚ್ ಮೂರನ್ನೂ ನಿಲ್ಲಿಸುತ್ತದೆ: ಸಂಖ್ಯೆಗಳು, ಕ್ರ್ಯಾಷ್ ರಿಪೋರ್ಟ್ ಗಳು, Report a Bug ಒತ್ತಿ ಕಳಿಸುವ ನೋಟ್. ಆಟದ ಬೇರೆ ಏನೂ ಕೆಟ್ಟದಾಗುವುದಿಲ್ಲ.</li>
   <li>ಆಟ Android ಗೆ ನಾಲ್ಕು ಅನುಮತಿ ಕೇಳುತ್ತದೆ: ಇಂಟರ್ನೆಟ್, ಫೋನ್ ವೈಬ್ರೇಟ್, Google Play ನ billing ಅನುಮತಿ, ಮತ್ತು ಇಂಟರ್ನೆಟ್ ಇದೆಯೋ ಎಂದು ಪರಿಶೀಲಿಸುವ ಅನುಮತಿ. ಕೊನೆಯದನ್ನು ಆಟದ ಎಂಜಿನ್ ತಾನೇ ಸೇರಿಸುತ್ತದೆ. ಇವು ಯಾವುದಕ್ಕೂ ಆಟ ನಿಮ್ಮ ಬಳಿ ಕೇಳುವುದಿಲ್ಲ, ಮತ್ತು ಇವು ನಿಮ್ಮ ಸ್ಥಳ, ಕ್ಯಾಮೆರಾ, ಕಡತ ಅಥವಾ ಖಾತೆಗಳ ಬಳಿ ಹೋಗುವುದಿಲ್ಲ.</li>
   <li>ಆಟ ತನ್ನ ಅಂಗಡಿಯ ಚಿತ್ರ ತೆಗೆದು ಫೋನಿನಲ್ಲಿ ಇಡುತ್ತದೆ. ಅದು ಎಲ್ಲಿಗೂ ಅಪ್ ಲೋಡ್ ಆಗುವುದಿಲ್ಲ. ಒಂದೇ ಅಪವಾದ: ನೀವು ಬಗ್ ನೋಟ್ ಗೆ ಅಟ್ಟುವ ಚಿತ್ರ, ಮತ್ತು ಆ ಪರದೆಯಲ್ಲಿಯೇ ಅದನ್ನು ಆಫ್ ಮಾಡಬಹುದು.</li>
 </ul>
@@ -321,8 +321,8 @@
 <h3>ಏನಾದರೂ ಕೆಟ್ಟು ಬಿದ್ದಾಗ ಏನು ಹೋಗುತ್ತದೆ</h3>
 <ul>
   <li><strong>ಕ್ರ್ಯಾಷ್.</strong> ಆಟ ಕೆಟ್ಟು ಬಿದ್ದರೂ ಸರಿ, ಒಂದೇ ಕಡೆ ನಿಂತು Android ಗೆ ಪ್ರತಿಕ್ರಿಯೆ ಕೊಡದೆ ಹೋದರೂ ಸರಿ, ಕ್ರ್ಯಾಷ್ ಸೇವೆಗೆ ದೋಷವೇ ಸಿಗುತ್ತದೆ: ಯಾವ ಕೋಡ್ ಓಡುತ್ತಿತ್ತು ಎಂಬ ಪಟ್ಟಿ (ನಿಂತುಪೋದಾಗ ಪ್ರತಿ ಎಳೆ ಏನಿಗಾಗಿ ಕಾಯುತ್ತಿತ್ತು ಎಂಬ ಪಟ್ಟಿ), ನೀವು ಯಾವ ಸ್ಕ್ರೀನ್ ನಲ್ಲಿ ಇದ್ದಿರಿ, ಅದರ ಮೊದಲು ನೀವು ತೆರೆದ ಪರದೆಗಳ ಪಟ್ಟಿ, ಫೋನಿನ ಮಾಡೆಲ್, Android ಆವೃತ್ತಿ, ಮೆಮೊರಿ, ಮತ್ತು ಯಾವ ಬಿಲ್ಡ್ ಎಂದು. ನಿಮ್ಮ ಪರದೆಯ ರೆಕಾರ್ಡಿಂಗ್ ಸಿಗುವುದಿಲ್ಲ. ನಿಮ್ಮ ಬೇರೆ ಆಟಗಳ ಪಟ್ಟಿ ಸಿಗುವುದಿಲ್ಲ. ನಿಮ್ಮ ಸೇವ್ ಫೈಲ್ ಅನ್ನು ಅದು ಓದುವುದಿಲ್ಲ.</li>
-  <li><strong>ನೀವು ಕಳಿಸುವ ನೋಟ್.</strong> ಟ್ಯಾಬ್ಲೆಟ್ ಅನ್ನು ಅಲುಗಾಡಿಸಿ, ಅಥವಾ Menu ನಲ್ಲಿ <strong>Report a Bug</strong> ಒತ್ತಿ, ಒಂದು ಕಾರ್ಡ್ ಬರುತ್ತದೆ; ಅದರಲ್ಲಿ ಒಂದು ಪೆಟ್ಟಿಗೆ. ನೀವು ಬರೆದದ್ದು ಹಾಗೇ ಹೋಗುತ್ತದೆ, ಮತ್ತು ನೀವು ನೋಡುತ್ತಿರುವ ಪರದೆಯ ಚಿತ್ರವೂ ಜೊತೆಗೆ ಹೋಗುತ್ತದೆ ಅದನ್ನು ಆ ಪರದೆಯಲ್ಲಿಯೇ ಆಫ್ ಮಾಡದಿದ್ದರೆ. ಆ ಚಿತ್ರ ಆಟದ ಸ್ವಂತ ಅಂಗಡಿಯ ಚಿತ್ರ, ಆ ಕ್ಷಣದ್ದೇ. ಆಟ ನಿಮ್ಮ ಕ್ಯಾಮೆರಾ ತೆರೆಯುವುದಿಲ್ಲ, ನಿಮ್ಮ ಫೋಟೋ ಗ್ಯಾಲರಿ ಓದುವುದಿಲ್ಲ.</li>
-  <li><strong>ಎರಡನ್ನೂ ಒಂದೇ ಸ್ವಿಚ್ ನಿಲ್ಲಿಸುತ್ತದೆ.</strong> <strong>Playtest Data: Off</strong> ಮಾಡಿದರೆ ಕ್ರ್ಯಾಷ್ ಸೇವೆ ಮುಚ್ಚುತ್ತದೆ, <strong>Report a Bug</strong> ಮರೆಯಾಗುತ್ತದೆ, ಮತ್ತು ಆಮೇಲೆ ಅಲುಗಾಡಿಸಿದರೆ "ಆಫ್ ಮಾಡಿರುವುದರಿಂದ ಏನೂ ಕಳಿಸಲು ಸಾಧ್ಯ ಇಲ್ಲ" ಎಂಬ ಒಂದೇ ಸಾಲು ತೋರಿಸುತ್ತದೆ.</li>
+  <li><strong>ನೀವು ಕಳಿಸುವ ನೋಟ್.</strong> Menu ನಲ್ಲಿ <strong>Report a Bug</strong> ಒತ್ತಿ, ಒಂದು ಕಾರ್ಡ್ ಬರುತ್ತದೆ; ಅದರಲ್ಲಿ ಒಂದು ಪೆಟ್ಟಿಗೆ. ನೀವು ಬರೆದದ್ದು ಹಾಗೇ ಹೋಗುತ್ತದೆ, ಮತ್ತು ನೀವು ನೋಡುತ್ತಿರುವ ಪರದೆಯ ಚಿತ್ರವೂ ಜೊತೆಗೆ ಹೋಗುತ್ತದೆ ಅದನ್ನು ಆ ಪರದೆಯಲ್ಲಿಯೇ ಆಫ್ ಮಾಡದಿದ್ದರೆ. ಆ ಚಿತ್ರ ಆಟದ ಸ್ವಂತ ಅಂಗಡಿಯ ಚಿತ್ರ, ಆ ಕ್ಷಣದ್ದೇ. ಆಟ ನಿಮ್ಮ ಕ್ಯಾಮೆರಾ ತೆರೆಯುವುದಿಲ್ಲ, ನಿಮ್ಮ ಫೋಟೋ ಗ್ಯಾಲರಿ ಓದುವುದಿಲ್ಲ.</li>
+  <li><strong>ಎರಡನ್ನೂ ಒಂದೇ ಸ್ವಿಚ್ ನಿಲ್ಲಿಸುತ್ತದೆ.</strong> <strong>Playtest Data: Off</strong> ಮಾಡಿದರೆ ಕ್ರ್ಯಾಷ್ ಸೇವೆ ಮುಚ್ಚುತ್ತದೆ, <strong>Report a Bug</strong> ಮರೆಯಾಗುತ್ತದೆ; ಒತ್ತಬೇಕಾದ ಬಟನೇ ಉಳಿಯುವುದಿಲ್ಲ, ಏನೂ ಹೋಗುವುದಿಲ್ಲ.</li>
 </ul>
 
 <h3>ಫೋನಿನಲ್ಲಿಯೇ ಉಳಿಯುವದೇನು, ಎಂದೂ ಕಳಿಸದದೇನು</h3>
@@ -415,7 +415,7 @@
 <p>ಆಟ ಹೊಸದೇನಾದರೂ ಸಂಗ್ರಹಿಸಲು ಸುರು ಮಾಡಿದರೆ, ಮೊದಲು ಈ ಪುಟಕ್ಕೆ ಆ ಹೊಸ ವಾಕ್ಯ ಮತ್ತು ಹೊಸ ದಿನಾಂಕ ಸೇರುತ್ತದೆ. ಮೇಲಿನ ದಿನಾಂಕ ನೀವು ಓದುತ್ತಿರುವ ಆವೃತ್ತಿಗೇ ಸಾಕು.</p>
 
 <h2>ಜಾರಿಯ ದಿನಾಂಕ</h2>
-<p>ಈ ನೀತಿ 21 ಅಕ್ಟೋಬರ್ 2026 ರಿಂದ ಜಾರಿಗೆ ಬರುತ್ತದೆ. ಇದು TurnCraft, Android ಪ್ಯಾಕೇಜ್ <code>com.piccassostudios.turncraft</code>, ಆವೃತ್ತಿ 0.1.31 ಬಗ್ಗೆ ಮಾತ್ರ ಹೇಳುತ್ತದೆ.</p>
+<p>ಈ ನೀತಿ 21 ಅಕ್ಟೋಬರ್ 2026 ರಿಂದ ಜಾರಿಗೆ ಬರುತ್ತದೆ. ಇದು TurnCraft, Android ಪ್ಯಾಕೇಜ್ <code>com.poncho.turncraft</code>, ಆವೃತ್ತಿ 0.1.41 ಬಗ್ಗೆ ಮಾತ್ರ ಹೇಳುತ್ತದೆ.</p>
 <p class="langnote">ಈ ಪುಟದ ಬಗ್ಗೆ ಪ್ರಶ್ನೆ ಇದ್ದರೆ ಅದೇ ಇಮೇಲ್ ವಿಳಾಸ ಬಳಸಿ.</p>
 </section>
 
